@@ -1,0 +1,49 @@
+# Project Architecture
+
+We've decided to implement a microservices architecture for the 360 tool. This might seem like (and most probably is) overkill for an application of this size, but think of it as a nice reference implementation of a microservice architecture based on Spring Boot/Cloud and the netflix stack (http://netflix.github.io/#repo).
+
+## What are microservices?
+A great article explaining what microservices are, can be found at http://martinfowler.com/articles/microservices.html
+
+In the second paragraph of that article the following is said:  
+_the microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies._
+
+## Our solution
+### General
+In our case, the microservices architecture translates into the creation of multiple Spring boot applications which will be tackling certain business concepts. These applications will contain REST api's with support for hypermedia (level 3 in Richardson maturity level). 
+
+Creating REST services alone however, isn't enough. Employing a microservices architecture brings along a certain level of complexity. Best practices and design patterns have been established to handle these complexities and implementations of these solutions are available nowadays. We will be relying heavily on the netflix stack for providing us with operational components to help solve this. 
+
+The most common best practices in microservice architecture and the libraries used to implement these are listed in the table below:
+<table>
+<tr><th>Operational Component</th><th>Provider</th></tr>
+<tr><td>Service Registry</td><td>Netflix Eureka</td></tr>
+<tr><td>Edge Server</td><td>Netflix Zuul</td></tr>
+<tr><td>Circuit breaker</td><td>Netflix Hystrix</td></tr>
+<tr><td>Monitoring</td><td>Netflix Hystrix Dashboard and Netflix Turbine</td></tr>
+<tr><td>Dynamic routing and loadbalancing</td><td>Netflix Ribbon</td></tr>
+<tr><td>Centralized config</td><td>Spring cloud config</td></tr>
+</table>
+
+### Project structure
+
+We chosen maven as our build and dependency management tool. We've created a project with a main pom.xml file which handles our dependency management and specifies the modules that are part of the application.
+Each module basically corresponds to a microservice (spring-boot application) or an operational component used to manage our microservices.
+You can find this pom.xml file [here](https://github.com/Turbots/oraj-360-tool/blob/master/backend/threesixtytool/pom.xml).
+
+At the time of writing, these are the modules currently available:
+* **config-server**: Centralized config server using Spring Cloud config
+* **service-registry**: Service registry using Spring Boot/Cloud and Netflix Eureka
+* **zuul**: Edge server and centralized entrypoint using Netflix Zuul
+* **hystrix**: Circuit breaker using Netflix Hystrix
+* **turbine**: Circuit breaker streams aggregator. Basically a Dashboard where all circuit breaker monitoring data is aggregated into 1 view. Based on Netflix Turbine.
+* **admin**: Central administration application allowing us to view and manage all deployed microservices using Spring Cloud Admin.
+* **common-utils**: Common utils shared by all microservices.
+* **common-model**: Common model objects shared by all microservices. NOTE: Normally each microservice manages it's own domain objects. It's no best practice to share domain objects between microservices as this adds a certain level of coupling to the services. However, we chose to do this anyway for simple and general objects such as Address.
+* **person-service**: Microservice handling person business logic
+* **timeline-service**: Microservice handling timeline events business logic.
+
+## Development environment
+### Containerization
+Another complexity that is being added to the project is due to the fact that there are so many microservices with their potentially very different development environments. To prevent each developer from having to install numerous applications, we decided to use containers and virtual machines which are automatically being provisioned.
+To accomplish this, we used Vagrant and Docker.
