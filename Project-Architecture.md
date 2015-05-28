@@ -43,7 +43,22 @@ At the time of writing, these are the modules currently available:
 * **person-service**: Microservice handling person business logic
 * **timeline-service**: Microservice handling timeline events business logic.
 
+## Useful resources
+* microservices article Martin Fowler: http://martinfowler.com/articles/microservices.html
+* great series of blogposts: http://callistaenterprise.se/blogg/teknik/2015/04/10/building-microservices-with-spring-cloud-and-netflix-oss-part-1/
+* Bootiful microservices with Josh Long: https://www.youtube.com/watch?v=my3yr8Arq2g
+* Bootiful microservices with Josh Long (v2 VJUG webinar): https://www.youtube.com/watch?v=pMPsf9LI8kk
+* Book Rest in Practice (ISBN 978-0-596-80582-1)
+* Spring cloud documentation: http://projects.spring.io/spring-cloud/docs/1.0.1/spring-cloud.html
+* Spring boot documentation: http://docs.spring.io/spring-boot/docs/1.2.3.RELEASE/reference/htmlsingle/
+
 ## Development environment
 ### Containerization
 Another complexity that is being added to the project is due to the fact that there are so many microservices with their potentially very different development environments. To prevent each developer from having to install numerous applications, we decided to use containers and virtual machines which are automatically being provisioned.
-To accomplish this, we used Vagrant and Docker.
+To accomplish this, we used Vagrant and Docker. 
+More details on how we've applied these containerisation tools can be found in our [Getting started guide](www.google.be)
+
+## Useful documentation
+* Vagrant documentation: https://docs.vagrantup.com/v2/
+* Docker documentation: https://docs.docker.com/
+* Vagrant & docker microservices example git project: https://github.com/ewolff/microservice
