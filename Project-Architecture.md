@@ -43,7 +43,7 @@ At the time of writing, these are the modules currently available:
 * **person-service**: Microservice handling person business logic
 * **timeline-service**: Microservice handling timeline events business logic.
 
-## Useful resources
+### Useful resources
 * microservices article Martin Fowler: http://martinfowler.com/articles/microservices.html
 * great series of blogposts: http://callistaenterprise.se/blogg/teknik/2015/04/10/building-microservices-with-spring-cloud-and-netflix-oss-part-1/
 * Bootiful microservices with Josh Long: https://www.youtube.com/watch?v=my3yr8Arq2g
@@ -58,7 +58,7 @@ Another complexity that is being added to the project is due to the fact that th
 To accomplish this, we used Vagrant and Docker. 
 More details on how we've applied these containerisation tools can be found in our [Getting started guide](https://github.com/Turbots/oraj-360-tool/wiki/Getting-started)
 
-## Useful documentation
+### Useful documentation
 * Vagrant documentation: https://docs.vagrantup.com/v2/
 * Docker documentation: https://docs.docker.com/
 * Vagrant & docker microservices example git project: https://github.com/ewolff/microservice
