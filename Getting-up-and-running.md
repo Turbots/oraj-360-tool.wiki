@@ -40,6 +40,7 @@ In the above piece of code from the vagrant file we see some config concerning t
 * `config.vm.synced_folder "../threesixtytool", "/threesixtytool", create: true` means we're defining ../threesixtytool (the folder containing our maven modules) as a synced_folder. This folder will be mounted to /threesixtytool on the vm. This also means, that when we perform a `mvn clean install` on our project, the jar files will be accessible on the vm in /threesixtytool.
 * Next, there are a bunch of ports being forwarded to the host machine (your actual machine). These are the ports which our dockerised microservices will be binding to. By forwarding them to our host machine, we can access our microservices, running on the vm, through localhost.
 * And finally, some memory and cpu's are being assigned to the vm. For performance reasons, the 4096Mb of memory might be adjusted to a lower number in the future.
+* The folder from which we run the `vagrant up` command will also automatically be mounted to the vm under /vagrant
 
 #### Docker config
 
@@ -79,7 +80,11 @@ This provisioner can then be used to configure your specific docker containers o
       end
 
 The above snippet of code show how the docker provisioner:
-* builds all images 
+* builds all images and gives them easy-to-remember names. The images are being built using the Dockerfiles in the /vagrant/<microservice>/ folders
+* runs all images by referring to them using the names they were given when they were built. Each `d.run` command takes a number of arguments, being:
+    * the '-p' argument for forwarding ports from the docker containers to the vagrant vm.
+    * the '-v' argument for adding volumes to the docker container. Volumes are nothing more then folders being mounted to the docker containers. Recall that the /threesixtytool already was mounted to the vm in a similar fashion.
+    * the '--link' arguments for linking docker containers together. By doing this, entries are being added to the docker's /etc/hosts file allowing us to contact these linked docker containers.
 
 ### Running the development environment on a VM
 
