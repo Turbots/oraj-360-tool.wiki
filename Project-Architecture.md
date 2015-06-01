@@ -76,13 +76,18 @@ After the initial project creation, Yeoman can also be used to generate addition
 * Yeoman can be downloaded [here](http://yeoman.io/)
 * The Yeoman Angular generator can be found [here](https://github.com/yeoman/generator-angular)
 
-#### CSS3
-SASS
+#### CSS3 & SASS
+The front-end application will make extensive use of CSS3. SASS will be used as CSS pre-processor to allow us to work hierarchically, use variables in CSS, etc...
+
+More information in SASS can be found [here](http://sass-lang.com/)
 
 #### Bower
-Bower is a Javascript package manager. It allows us to configure our dependencies (other Javascript libraries) in a json-file called `.bowerrc`.
+Bower is a Javascript package manager. It allows us to configure our dependencies (other Javascript libraries) in a json-file called `.bowerrc`. When running `bower install` these dependencies will be downloaded for us.
 
 More information on Bower can be found [here](http://bower.io/)
 
 #### Grunt
-Grunt is a taskrunner 
+Grunt is a taskrunner. 
+It's also very useful during development as it can serve your application on localhost. Also, all your projectfiles are being watched and in case of changes, these changes are immediately reflected in your application being served by Grunt.
+
+More information on Grunt can be found [here](http://gruntjs.com/)
