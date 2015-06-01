@@ -67,3 +67,22 @@ More details on how we've applied these containerisation tools can be found in o
 * Vagrant & docker microservices example git project: https://github.com/ewolff/microservice
 
 ## Front-end
+### Tech stack
+
+#### Yeoman
+The front-end application will be developed using HTML5 technologies. The front-end was generated using a Yeoman Angular generator. This generator will generate an entire angular project for you. It will also create a best practice file structure which allows for extensibility and maintainability.
+After the initial project creation, Yeoman can also be used to generate additional parts of your code (controllers, routes, directives, etc...).
+
+* Yeoman can be downloaded [here](http://yeoman.io/)
+* The Yeoman Angular generator can be found [here](https://github.com/yeoman/generator-angular)
+
+#### CSS3
+SASS
+
+#### Bower
+Bower is a Javascript package manager. It allows us to configure our dependencies (other Javascript libraries) in a json-file called `.bowerrc`.
+
+More information on Bower can be found [here](http://bower.io/)
+
+#### Grunt
+Grunt is a taskrunner 
