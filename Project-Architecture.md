@@ -2,14 +2,17 @@
 
 We've decided to implement a microservices architecture for the 360 tool. This might seem like (and most probably is) overkill for an application of this size, but think of it as a nice reference implementation of a microservice architecture based on Spring Boot/Cloud and the netflix stack (http://netflix.github.io/#repo).
 
-## What are microservices?
+For the front-end of the application we've chosen to work with AngularJS and Bootstrap. The front-end uses Bower and Grunt for dependency management and build automation.
+
+## Microservices
+### What are microservices?
 A great article explaining what microservices are, can be found at http://martinfowler.com/articles/microservices.html
 
 In the second paragraph of that article the following is said:  
 _the microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API. These services are built around business capabilities and independently deployable by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies._
 
-## Our solution
-### General
+### Our solution
+#### General
 In our case, the microservices architecture translates into the creation of multiple Spring boot applications which will be tackling certain business concepts. These applications will contain REST api's with support for hypermedia (level 3 in Richardson maturity level). 
 
 Creating REST services alone however, isn't enough. Employing a microservices architecture brings along a certain level of complexity. Best practices and design patterns have been established to handle these complexities and implementations of these solutions are available nowadays. We will be relying heavily on the netflix stack for providing us with operational components to help solve this. 
@@ -25,7 +28,7 @@ The most common best practices in microservice architecture and the libraries us
 <tr><td>Centralized config</td><td>Spring cloud config</td></tr>
 </table>
 
-### Project structure
+#### Project structure
 
 We chosen maven as our build and dependency management tool. We've created a project with a main pom.xml file which handles our dependency management and specifies the modules that are part of the application.
 Each module basically corresponds to a microservice (spring-boot application) or an operational component used to manage our microservices.
@@ -43,7 +46,7 @@ At the time of writing, these are the modules currently available:
 * **person-service**: Microservice handling person business logic
 * **timeline-service**: Microservice handling timeline events business logic.
 
-### Useful resources
+#### Useful resources
 * microservices article Martin Fowler: http://martinfowler.com/articles/microservices.html
 * great series of blogposts: http://callistaenterprise.se/blogg/teknik/2015/04/10/building-microservices-with-spring-cloud-and-netflix-oss-part-1/
 * Bootiful microservices with Josh Long: https://www.youtube.com/watch?v=my3yr8Arq2g
@@ -52,13 +55,15 @@ At the time of writing, these are the modules currently available:
 * Spring cloud documentation: http://projects.spring.io/spring-cloud/docs/1.0.1/spring-cloud.html
 * Spring boot documentation: http://docs.spring.io/spring-boot/docs/1.2.3.RELEASE/reference/htmlsingle/
 
-## Development environment
-### Containerization
+### Development environment
+#### Containerization
 Another complexity that is being added to the project is due to the fact that there are so many microservices with their potentially very different development environments. To prevent each developer from having to install numerous applications, we decided to use containers and virtual machines which are automatically being provisioned.
 To accomplish this, we used Vagrant and Docker. 
 More details on how we've applied these containerisation tools can be found in our [[Getting up and running]]
 
-### Useful documentation
+#### Useful documentation
 * Vagrant documentation: https://docs.vagrantup.com/v2/
 * Docker documentation: https://docs.docker.com/
 * Vagrant & docker microservices example git project: https://github.com/ewolff/microservice
+
+## Front-end
