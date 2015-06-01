@@ -93,4 +93,13 @@ The above snippet of code show how the docker provisioner:
 3. execute following command to spin up your Dev environment
 `vagrant up`
 
-## Running the application
+The first time, you execute `vagrant up`, the vm image will be downloaded, all docker images will be built and the docker containers will be started.
+
+Shutting down a VM is done by executing the `vagrant halt` command. This will shutdown your VM but preserve everything you've done on it. 
+
+Starting the VM after the first time can also be done by executing `vagrant up`. But now the docker containers are no longer started automatically. That's because the provisioner only runs the first time. You should explicitly mention that you want the provisioner to run on all consecutive runs.
+You can do this by executing `vagrant up --provision` or `vagrant up` followed by `vagrant provision`.
+
+## Running the front-end application
+In the previous section we've explained how you can setup your development environment and how to start the microservices application. Now we'll explain how you can run the front-end application on your machine.
+
