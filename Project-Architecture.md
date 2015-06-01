@@ -56,7 +56,7 @@ At the time of writing, these are the modules currently available:
 ### Containerization
 Another complexity that is being added to the project is due to the fact that there are so many microservices with their potentially very different development environments. To prevent each developer from having to install numerous applications, we decided to use containers and virtual machines which are automatically being provisioned.
 To accomplish this, we used Vagrant and Docker. 
-More details on how we've applied these containerisation tools can be found in our [Getting started guide](https://github.com/Turbots/oraj-360-tool/wiki/Getting-started)
+More details on how we've applied these containerisation tools can be found in our [[Getting up and running]]
 
 ### Useful documentation
 * Vagrant documentation: https://docs.vagrantup.com/v2/
